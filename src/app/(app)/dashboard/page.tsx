@@ -1,0 +1,116 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { accounts, transactions } from "@/lib/data";
+import { CreditCard, Wallet, ArrowRightLeft, TrendingUp, TrendingDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export default function DashboardPage() {
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+    }).format(amount);
+  };
+
+  const getStatusBadge = (status: 'Successful' | 'Failed' | 'Pending') => {
+    switch (status) {
+      case 'Successful':
+        return <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">Successful</Badge>;
+      case 'Failed':
+        return <Badge variant="destructive" className="bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300">Failed</Badge>;
+      case 'Pending':
+        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300">Pending</Badge>;
+    }
+  };
+
+  const getAccountIcon = (type: 'Savings' | 'Credit Card') => {
+    switch (type) {
+      case 'Savings':
+        return <Wallet className="h-6 w-6 text-muted-foreground" />;
+      case 'Credit Card':
+        return <CreditCard className="h-6 w-6 text-muted-foreground" />;
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Welcome back!</h1>
+        <p className="text-muted-foreground">Here's a summary of your accounts.</p>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {accounts.map((account) => (
+          <Card key={account.id}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">{account.type} Account</CardTitle>
+              {getAccountIcon(account.type)}
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{formatCurrency(account.balance)}</div>
+              <p className="text-xs text-muted-foreground">{account.accountNumber}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <ArrowRightLeft className="h-6 w-6" />
+            <CardTitle>Recent Transactions</CardTitle>
+          </div>
+          <CardDescription>A list of your recent transactions.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Description</TableHead>
+                <TableHead className="text-center">Status</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="hidden md:table-cell text-right">Date</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {transactions.map((transaction) => (
+                <TableRow key={transaction.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <div className={cn("p-2 rounded-full", transaction.type === 'credit' ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50')}>
+                        {transaction.type === 'credit' ? <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-300" /> : <TrendingDown className="h-4 w-4 text-red-600 dark:text-red-300" />}
+                      </div>
+                      <div>
+                        <div className="font-medium">{transaction.description}</div>
+                        <div className="text-sm text-muted-foreground">{transaction.type}</div>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-center">{getStatusBadge(transaction.status)}</TableCell>
+                  <TableCell className={cn("text-right font-medium", transaction.type === 'credit' ? 'text-green-600' : 'text-red-600')}>
+                    {transaction.type === 'credit' ? '+' : '-'} {formatCurrency(transaction.amount)}
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell text-right text-muted-foreground">{transaction.date}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
