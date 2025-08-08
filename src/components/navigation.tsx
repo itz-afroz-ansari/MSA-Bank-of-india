@@ -17,12 +17,14 @@ import {
   Bot,
   HelpCircle,
   LogOut,
+  Send,
 } from 'lucide-react';
 import { Landmark } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/upi', label: 'UPI Transfer', icon: Send },
   { href: '/insights', label: 'Spending Insights', icon: Bot },
   { href: '/services', label: 'Service Requests', icon: BookOpenCheck },
   { href: '/profile', label: 'Profile', icon: User },
