@@ -29,34 +29,9 @@ import {
     Star, 
     Eye, 
     EyeOff,
-    Smartphone,
-    Tv2,
-    Repeat,
-    Calculator,
-    Landmark,
-    LineChart,
-    TrainFront,
-    QrCode,
-    Car,
-    ShieldAlert,
-    Grid3x3
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-
-const quickTasks = [
-  { label: 'Recharge', icon: Smartphone, href: '/recharge' },
-  { label: 'DTH', icon: Tv2, href: '/dth-recharge' },
-  { label: 'Subscription', icon: Repeat, href: '/subscriptions' },
-  { label: 'Calculators', icon: Calculator, href: '/calculators' },
-  { label: 'Gov. Schemes', icon: Landmark, href: '/gov-schemes' },
-  { label: 'Stock Invest', icon: LineChart, href: '/stock-investment' },
-  { label: 'NCMC Card', icon: CreditCard, href: '/ncmc-card' },
-  { label: 'Metro Card', icon: TrainFront, href: '/metro-card' },
-  { label: 'Metro QR', icon: QrCode, href: '/metro-qr' },
-  { label: 'FASTag', icon: Car, href: '/fastag' },
-  { label: 'Raise Complaint', icon: ShieldAlert, href: '/raise-complaint' },
-]
 
 export default function DashboardPage() {
   const [showBalance, setShowBalance] = useState(true);
@@ -118,28 +93,6 @@ export default function DashboardPage() {
         ))}
       </div>
       
-      <Card>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-                <Grid3x3 className="h-6 w-6" />
-                <CardTitle>Quick Tasks</CardTitle>
-            </div>
-            <CardDescription>Access common services with a single click.</CardDescription>
-        </CardHeader>
-        <CardContent>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 text-center">
-                {quickTasks.map((task) => (
-                    <Link href={task.href} key={task.label} className="flex flex-col items-center gap-2 p-2 rounded-lg hover:bg-muted/50 transition-colors">
-                        <div className="p-3 rounded-full bg-primary/10">
-                            <task.icon className="h-6 w-6 text-primary" />
-                        </div>
-                        <span className="text-xs font-medium">{task.label}</span>
-                    </Link>
-                ))}
-            </div>
-        </CardContent>
-      </Card>
-
       <Card>
         <CardHeader>
           <div className="flex items-center gap-3">
