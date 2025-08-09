@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   Shield,
   Settings,
+  Network,
 } from 'lucide-react';
 import { Landmark } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,7 @@ const menuItems = [
   { href: '/insurance', label: 'Insurance', icon: Shield },
   { href: '/kyc', label: 'KYC Verification', icon: ShieldCheck },
   { href: '/card-controls', label: 'Card Controls', icon: Settings },
+  { href: '/npci', label: 'NPCI Services', icon: Network },
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/help', label: 'Help & Support', icon: HelpCircle },
 ];
