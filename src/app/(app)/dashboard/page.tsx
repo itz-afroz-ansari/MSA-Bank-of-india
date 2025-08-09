@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -43,17 +44,17 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const quickTasks = [
-  { label: 'Recharge', icon: Smartphone },
-  { label: 'DTH', icon: Tv2 },
-  { label: 'Subscription', icon: Repeat },
-  { label: 'Calculator', icon: Calculator },
-  { label: 'Gov. Schemes', icon: Landmark },
-  { label: 'Stock Invest', icon: LineChart },
-  { label: 'NCMC Card', icon: CreditCard },
-  { label: 'Metro Card', icon: TrainFront },
-  { label: 'Metro QR', icon: QrCode },
-  { label: 'FASTag', icon: Car },
-  { label: 'Raise Complaint', icon: ShieldAlert },
+  { label: 'Recharge', icon: Smartphone, href: '#' },
+  { label: 'DTH', icon: Tv2, href: '#' },
+  { label: 'Subscription', icon: Repeat, href: '#' },
+  { label: 'Calculators', icon: Calculator, href: '/calculators' },
+  { label: 'Gov. Schemes', icon: Landmark, href: '#' },
+  { label: 'Stock Invest', icon: LineChart, href: '#' },
+  { label: 'NCMC Card', icon: CreditCard, href: '#' },
+  { label: 'Metro Card', icon: TrainFront, href: '#' },
+  { label: 'Metro QR', icon: QrCode, href: '#' },
+  { label: 'FASTag', icon: Car, href: '#' },
+  { label: 'Raise Complaint', icon: ShieldAlert, href: '#' },
 ]
 
 export default function DashboardPage() {
@@ -129,12 +130,12 @@ export default function DashboardPage() {
         <CardContent>
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 text-center">
                 {quickTasks.map((task) => (
-                    <div key={task.label} className="flex flex-col items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                    <Link href={task.href} key={task.label} className="flex flex-col items-center gap-2 p-2 rounded-lg hover:bg-muted/50 transition-colors">
                         <div className="p-3 rounded-full bg-primary/10">
                             <task.icon className="h-6 w-6 text-primary" />
                         </div>
                         <span className="text-xs font-medium">{task.label}</span>
-                    </div>
+                    </Link>
                 ))}
             </div>
         </CardContent>
@@ -186,3 +187,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

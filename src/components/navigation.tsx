@@ -23,6 +23,7 @@ import {
   Shield,
   Settings,
   Network,
+  Calculator,
 } from 'lucide-react';
 import { Landmark } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ const menuItems = [
   { href: '/kyc', label: 'KYC Verification', icon: ShieldCheck },
   { href: '/card-controls', label: 'Card Controls', icon: Settings },
   { href: '/npci', label: 'NPCI Services', icon: Network },
+  { href: '/calculators', label: 'Calculators', icon: Calculator },
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/help', label: 'Help & Support', icon: HelpCircle },
 ];
@@ -78,3 +80,5 @@ export function AppNavigation() {
     </div>
   );
 }
+
+    
