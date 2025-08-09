@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from "react";
@@ -44,17 +45,17 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const quickTasks = [
-  { label: 'Recharge', icon: Smartphone, href: '#' },
-  { label: 'DTH', icon: Tv2, href: '#' },
-  { label: 'Subscription', icon: Repeat, href: '#' },
+  { label: 'Recharge', icon: Smartphone, href: '/recharge' },
+  { label: 'DTH', icon: Tv2, href: '/dth-recharge' },
+  { label: 'Subscription', icon: Repeat, href: '/subscriptions' },
   { label: 'Calculators', icon: Calculator, href: '/calculators' },
-  { label: 'Gov. Schemes', icon: Landmark, href: '#' },
-  { label: 'Stock Invest', icon: LineChart, href: '#' },
-  { label: 'NCMC Card', icon: CreditCard, href: '#' },
-  { label: 'Metro Card', icon: TrainFront, href: '#' },
-  { label: 'Metro QR', icon: QrCode, href: '#' },
-  { label: 'FASTag', icon: Car, href: '#' },
-  { label: 'Raise Complaint', icon: ShieldAlert, href: '#' },
+  { label: 'Gov. Schemes', icon: Landmark, href: '/gov-schemes' },
+  { label: 'Stock Invest', icon: LineChart, href: '/stock-investment' },
+  { label: 'NCMC Card', icon: CreditCard, href: '/ncmc-card' },
+  { label: 'Metro Card', icon: TrainFront, href: '/metro-card' },
+  { label: 'Metro QR', icon: QrCode, href: '/metro-qr' },
+  { label: 'FASTag', icon: Car, href: '/fastag' },
+  { label: 'Raise Complaint', icon: ShieldAlert, href: '/raise-complaint' },
 ]
 
 export default function DashboardPage() {
@@ -78,14 +79,12 @@ export default function DashboardPage() {
     }
   };
 
-  const getAccountIcon = (type: 'Savings' | 'Credit Card' | 'Supersaver') => {
+  const getAccountIcon = (type: 'Supersaver' | 'Credit Card') => {
     switch (type) {
-      case 'Savings':
-        return <Wallet className="h-6 w-6 text-muted-foreground" />;
-      case 'Credit Card':
-        return <CreditCard className="h-6 w-6 text-muted-foreground" />;
       case 'Supersaver':
         return <Star className="h-6 w-6 text-muted-foreground" />;
+      case 'Credit Card':
+        return <CreditCard className="h-6 w-6 text-muted-foreground" />;
     }
   };
 
@@ -187,5 +186,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
