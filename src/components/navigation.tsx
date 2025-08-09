@@ -134,8 +134,6 @@ export function AppNavigation() {
               {renderMenu(mainMenuItems)}
               <SidebarSeparator />
               {renderMenu(secondaryMenuItems)}
-              <SidebarSeparator />
-              {renderMenu(quickTasksItems)}
             </>
           )}
         </SidebarMenu>
