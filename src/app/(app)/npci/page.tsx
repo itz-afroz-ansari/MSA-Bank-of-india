@@ -19,7 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function NpciPage() {
   const { toast } = useToast();
-  const [ncmcActive, setNcmcActive] = useState(false);
+  const [aadhaarSeeded, setAadhaarSeeded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [aadhaarNumber, setAadhaarNumber] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -59,10 +59,10 @@ export default function NpciPage() {
     // Simulate verifying OTP
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setVerifyingOtp(false);
-    setNcmcActive(true);
+    setAadhaarSeeded(true);
     toast({
-      title: 'Service Activated',
-      description: 'Your National Common Mobility Card (NCMC) has been successfully activated.',
+      title: 'Aadhaar Seeding Successful',
+      description: 'Your account has been successfully linked with NPCI.',
     });
   };
 
@@ -98,15 +98,15 @@ export default function NpciPage() {
                 </Badge>
               </div>
               <div className="flex items-center justify-between rounded-lg border p-3">
-                <div className="font-medium">Aadhaar Seeding</div>
-                  <Badge variant="secondary" className="gap-1.5 pl-2 pr-2.5 bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Active
+                <div className="font-medium">National Common Mobility Card (NCMC)</div>
+                 <Badge variant="secondary" className="gap-1.5 pl-2 pr-2.5 bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active
                 </Badge>
               </div>
               <div className="flex items-center justify-between rounded-lg border p-3">
-                <div className="font-medium">National Common Mobility Card (NCMC)</div>
-                 {ncmcActive ? (
+                <div className="font-medium">Aadhaar Seeding (for NPCI)</div>
+                 {aadhaarSeeded ? (
                     <Badge variant="secondary" className="gap-1.5 pl-2 pr-2.5 bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Active
@@ -121,11 +121,11 @@ export default function NpciPage() {
           </CardContent>
         </Card>
 
-        {!ncmcActive && (
+        {!aadhaarSeeded && (
           <Card>
             <CardHeader>
-              <CardTitle>Activate NCMC</CardTitle>
-              <CardDescription>Activate your National Common Mobility Card using Aadhaar OTP.</CardDescription>
+              <CardTitle>Link Account with NPCI</CardTitle>
+              <CardDescription>Activate Aadhaar seeding to link your bank account with NPCI for services like Direct Benefit Transfer (DBT).</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -149,7 +149,7 @@ export default function NpciPage() {
               <CardFooter>
                  <Button className="w-full" onClick={handleVerifyOtpAndActivate} disabled={verifyingOtp || otp.length !== 6}>
                   {verifyingOtp ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ShieldCheckIcon className="mr-2 h-4 w-4" />}
-                  Verify & Activate
+                  Verify & Link Account
                 </Button>
               </CardFooter>
             )}
