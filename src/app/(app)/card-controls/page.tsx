@@ -165,13 +165,13 @@ export default function CardControlsPage() {
                     </TabsList>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <TabsContent value="domestic" className="m-0 space-y-4">
+              <CardContent>
+                <TabsContent value="domestic" className="mt-6 space-y-4">
                     <LimitControl title="ATM Withdrawals" icon={Banknote} channel="atm" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={50000} />
                     <LimitControl title="Point of Sale (POS)" icon={ShoppingCart} channel="pos" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={100000} />
                     <LimitControl title="E-Commerce / Online" icon={CreditCard} channel="ecommerce" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={100000} />
                 </TabsContent>
-                <TabsContent value="international" className="m-0 space-y-4">
+                <TabsContent value="international" className="mt-6 space-y-4">
                     <LimitControl title="ATM Withdrawals" icon={Banknote} channel="atm" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={50000} />
                     <LimitControl title="Point of Sale (POS)" icon={ShoppingCart} channel="pos" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={100000} />
                     <LimitControl title="E-Commerce / Online" icon={CreditCard} channel="ecommerce" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={100000} />
