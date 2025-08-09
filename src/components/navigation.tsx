@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -20,6 +21,7 @@ import {
   Send,
   ShieldCheck,
   Shield,
+  Settings,
 } from 'lucide-react';
 import { Landmark } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -31,6 +33,7 @@ const menuItems = [
   { href: '/services', label: 'Service Requests', icon: BookOpenCheck },
   { href: '/insurance', label: 'Insurance', icon: Shield },
   { href: '/kyc', label: 'KYC Verification', icon: ShieldCheck },
+  { href: '/card-controls', label: 'Card Controls', icon: Settings },
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/help', label: 'Help & Support', icon: HelpCircle },
 ];
