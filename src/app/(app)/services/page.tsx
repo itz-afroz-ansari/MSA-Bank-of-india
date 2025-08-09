@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { BookUser, Contact, CreditCard, ArrowRight } from "lucide-react";
+import { BookUser, Contact, CreditCard, ArrowRight, HandCoins, PiggyBank } from "lucide-react";
 import Link from 'next/link';
 
 const services = [
@@ -37,6 +37,20 @@ const services = [
     description: "Get a new credit card with exciting offers and rewards.",
     emailSubject: "Application for a New Credit Card",
     emailBody: "Dear MSA Bank,\n\nI would like to apply for a new credit card. Please let me know the further process and documents required.\n\nThank you,\n[Your Name]",
+  },
+  {
+    icon: HandCoins,
+    title: "Apply for a Loan",
+    description: "Get quick approval on personal, home, or vehicle loans.",
+    emailSubject: "Application for a Loan",
+    emailBody: "Dear MSA Bank,\n\nI would like to apply for a [Personal/Home/Vehicle] loan. Please let me know the further process and documents required.\n\nThank you,\n[Your Name]",
+  },
+  {
+    icon: PiggyBank,
+    title: "Open a Fixed Deposit",
+    description: "Grow your savings with attractive interest rates on FDs.",
+    emailSubject: "Request to Open a Fixed Deposit",
+    emailBody: "Dear MSA Bank,\n\nI am interested in opening a Fixed Deposit account. Please provide me with the current interest rates and the application process.\n\nThank you,\n[Your Name]",
   },
 ];
 
