@@ -19,7 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { accounts, transactions } from "@/lib/data";
+import { accounts, transactions, Transaction } from "@/lib/data";
 import { 
     CreditCard, 
     Wallet, 
@@ -39,9 +39,14 @@ import {
     QrCode,
     Car,
     ShieldAlert,
+    Calendar as CalendarIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+
 
 const quickTasks = [
   { href: '/recharge', label: 'Recharge', icon: Smartphone },
@@ -60,6 +65,7 @@ const quickTasks = [
 
 export default function DashboardPage() {
   const [showBalance, setShowBalance] = useState(true);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
@@ -67,6 +73,13 @@ export default function DashboardPage() {
       currency: "INR",
     }).format(amount);
   };
+
+  const filteredTransactions = selectedDate
+    ? transactions.filter(
+        (transaction) => format(new Date(transaction.date), 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd')
+      )
+    : transactions;
+
 
   const getStatusBadge = (status: 'Successful' | 'Failed' | 'Pending') => {
     switch (status) {
@@ -140,11 +153,37 @@ export default function DashboardPage() {
         </Card>
       <Card>
         <CardHeader>
-          <div className="flex items-center gap-3">
-            <ArrowRightLeft className="h-6 w-6" />
-            <CardTitle>Recent Transactions</CardTitle>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <ArrowRightLeft className="h-6 w-6" />
+              <div>
+                <CardTitle>Recent Transactions</CardTitle>
+                <CardDescription>A list of your recent transactions.</CardDescription>
+              </div>
+            </div>
+             <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={"outline"}
+                  className={cn(
+                    "w-full sm:w-[240px] justify-start text-left font-normal",
+                    !selectedDate && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="end">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={setSelectedDate}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
           </div>
-          <CardDescription>A list of your recent transactions.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
@@ -157,26 +196,34 @@ export default function DashboardPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {transactions.map((transaction) => (
-                <TableRow key={transaction.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <div className={cn("p-2 rounded-full", transaction.type === 'credit' ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50')}>
-                        {transaction.type === 'credit' ? <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-300" /> : <TrendingDown className="h-4 w-4 text-red-600 dark:text-red-300" />}
+              {filteredTransactions.length > 0 ? (
+                filteredTransactions.map((transaction) => (
+                  <TableRow key={transaction.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <div className={cn("p-2 rounded-full", transaction.type === 'credit' ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50')}>
+                          {transaction.type === 'credit' ? <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-300" /> : <TrendingDown className="h-4 w-4 text-red-600 dark:text-red-300" />}
+                        </div>
+                        <div>
+                          <div className="font-medium">{transaction.description}</div>
+                          <div className="text-sm text-muted-foreground">{transaction.type}</div>
+                        </div>
                       </div>
-                      <div>
-                        <div className="font-medium">{transaction.description}</div>
-                        <div className="text-sm text-muted-foreground">{transaction.type}</div>
-                      </div>
-                    </div>
+                    </TableCell>
+                    <TableCell className="text-center">{getStatusBadge(transaction.status)}</TableCell>
+                    <TableCell className={cn("text-right font-medium", transaction.type === 'credit' ? 'text-green-600' : 'text-red-600')}>
+                      {transaction.type === 'credit' ? '+' : '-'} {formatCurrency(transaction.amount)}
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell text-right text-muted-foreground">{transaction.date}</TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                 <TableRow>
+                  <TableCell colSpan={4} className="h-24 text-center">
+                    No transactions for this date.
                   </TableCell>
-                  <TableCell className="text-center">{getStatusBadge(transaction.status)}</TableCell>
-                  <TableCell className={cn("text-right font-medium", transaction.type === 'credit' ? 'text-green-600' : 'text-red-600')}>
-                    {transaction.type === 'credit' ? '+' : '-'} {formatCurrency(transaction.amount)}
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell text-right text-muted-foreground">{transaction.date}</TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>
