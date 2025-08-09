@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle2, XCircle } from "lucide-react";
 
 export default function ProfilePage() {
   return (
@@ -22,7 +24,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="grid gap-8 md:grid-cols-3">
-        <div className="md:col-span-2">
+        <div className="md:col-span-2 space-y-8">
           <Card>
             <CardHeader>
               <CardTitle>Personal Information</CardTitle>
@@ -51,6 +53,44 @@ export default function ProfilePage() {
               </div>
             </CardContent>
           </Card>
+
+           <Card>
+            <CardHeader>
+              <CardTitle>NPCI Linked Services</CardTitle>
+              <CardDescription>Check the status of your NPCI-powered services.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+               <div className="flex items-center justify-between rounded-lg border p-3">
+                  <div className="font-medium">Unified Payments Interface (UPI)</div>
+                  <Badge variant="secondary" className="gap-1.5 pl-2 pr-2.5 bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active
+                  </Badge>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border p-3">
+                  <div className="font-medium">FASTag</div>
+                  <Badge variant="secondary" className="gap-1.5 pl-2 pr-2.5 bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active
+                  </Badge>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border p-3">
+                  <div className="font-medium">Aadhaar Seeding</div>
+                   <Badge variant="secondary" className="gap-1.5 pl-2 pr-2.5 bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active
+                  </Badge>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border p-3">
+                  <div className="font-medium">National Common Mobility Card (NCMC)</div>
+                  <Badge variant="destructive" className="gap-1.5 pl-2 pr-2.5 bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300">
+                    <XCircle className="h-3.5 w-3.5" />
+                    Inactive
+                  </Badge>
+                </div>
+            </CardContent>
+          </Card>
+
         </div>
 
         <div className="md:col-span-1">
