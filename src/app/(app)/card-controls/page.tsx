@@ -16,7 +16,7 @@ import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import { CreditCard, Wallet, Lock, Globe, Building, ShoppingCart, Atm, Loader2 } from 'lucide-react';
+import { CreditCard, Wallet, Lock, Globe, Building, ShoppingCart, Banknote, Loader2 } from 'lucide-react';
 
 type TransactionChannels = {
   atm: { enabled: boolean; limit: number };
@@ -167,12 +167,12 @@ export default function CardControlsPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <TabsContent value="domestic" className="m-0 space-y-4">
-                    <LimitControl title="ATM Withdrawals" icon={Atm} channel="atm" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={50000} />
+                    <LimitControl title="ATM Withdrawals" icon={Banknote} channel="atm" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={50000} />
                     <LimitControl title="Point of Sale (POS)" icon={ShoppingCart} channel="pos" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={100000} />
                     <LimitControl title="E-Commerce / Online" icon={CreditCard} channel="ecommerce" limits={domesticLimits} setLimits={setDomesticLimits} maxLimit={100000} />
                 </TabsContent>
                 <TabsContent value="international" className="m-0 space-y-4">
-                    <LimitControl title="ATM Withdrawals" icon={Atm} channel="atm" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={50000} />
+                    <LimitControl title="ATM Withdrawals" icon={Banknote} channel="atm" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={50000} />
                     <LimitControl title="Point of Sale (POS)" icon={ShoppingCart} channel="pos" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={100000} />
                     <LimitControl title="E-Commerce / Online" icon={CreditCard} channel="ecommerce" limits={internationalLimits} setLimits={setInternationalLimits} maxLimit={100000} />
                 </TabsContent>
@@ -196,4 +196,3 @@ export default function CardControlsPage() {
     </div>
   );
 }
-
