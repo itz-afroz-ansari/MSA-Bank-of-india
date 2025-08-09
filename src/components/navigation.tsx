@@ -19,6 +19,7 @@ import {
   LogOut,
   Send,
   ShieldCheck,
+  Shield,
 } from 'lucide-react';
 import { Landmark } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -28,6 +29,7 @@ const menuItems = [
   { href: '/upi', label: 'UPI Transfer', icon: Send },
   { href: '/insights', label: 'Spending Insights', icon: Bot },
   { href: '/services', label: 'Service Requests', icon: BookOpenCheck },
+  { href: '/insurance', label: 'Insurance', icon: Shield },
   { href: '/kyc', label: 'KYC Verification', icon: ShieldCheck },
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/help', label: 'Help & Support', icon: HelpCircle },
