@@ -13,7 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Camera, Upload, UserCheck } from 'lucide-react';
+import { Loader2, Camera, Upload, UserCheck, ShieldCheck as ShieldCheckIcon } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function KycPage() {
@@ -22,6 +22,15 @@ export default function KycPage() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [step, setStep] = useState(1);
   const [photo, setPhoto] = useState<string | null>(null);
+  
+  // New state for Aadhaar OTP verification
+  const [panFile, setPanFile] = useState<File | null>(null);
+  const [aadhaarNumber, setAadhaarNumber] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [aadhaarVerified, setAadhaarVerified] = useState(false);
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
+
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -58,6 +67,46 @@ export default function KycPage() {
     };
   }, [step, toast]);
 
+  const handleSendOtp = async () => {
+    if (aadhaarNumber.length !== 12 || !/^\d+$/.test(aadhaarNumber)) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid Aadhaar Number',
+        description: 'Please enter a valid 12-digit Aadhaar number.',
+      });
+      return;
+    }
+    setLoading(true);
+    // Simulate sending OTP
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setLoading(false);
+    setOtpSent(true);
+    toast({
+      title: 'OTP Sent',
+      description: `An OTP has been sent to the mobile number linked with Aadhaar number ending in ${aadhaarNumber.slice(-4)}.`,
+    });
+  };
+
+  const handleVerifyOtp = async () => {
+    if (otp.length !== 6) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid OTP',
+        description: 'Please enter a valid 6-digit OTP.',
+      });
+      return;
+    }
+    setVerifyingOtp(true);
+    // Simulate verifying OTP
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setVerifyingOtp(false);
+    setAadhaarVerified(true);
+    toast({
+      title: 'Aadhaar Verified',
+      description: 'Your Aadhaar has been successfully verified.',
+    });
+  };
+
   const handleCapture = () => {
     if (videoRef.current && canvasRef.current) {
       const context = canvasRef.current.getContext('2d');
@@ -88,6 +137,8 @@ export default function KycPage() {
     setStep(4);
   };
 
+  const isStep1Complete = panFile !== null && aadhaarVerified;
+
   return (
     <div className="space-y-8">
       <div>
@@ -107,16 +158,24 @@ export default function KycPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" onClick={() => setStep(1)}>Start Over</Button>
+            <Button className="w-full" onClick={() => {
+              setStep(1);
+              setPanFile(null);
+              setAadhaarNumber('');
+              setOtpSent(false);
+              setOtp('');
+              setAadhaarVerified(false);
+              setPhoto(null);
+            }}>Start Over</Button>
           </CardContent>
         </Card>
       ) : (
         <Card className="max-w-lg mx-auto">
           <form onSubmit={handleSubmit}>
             <CardHeader>
-              <CardTitle>Step {step}: {step === 1 ? 'Upload Documents' : step === 2 ? 'Capture Photo' : 'Confirm Details'}</CardTitle>
+              <CardTitle>Step {step}: {step === 1 ? 'Upload Documents & Verify Aadhaar' : step === 2 ? 'Capture Photo' : 'Confirm Details'}</CardTitle>
               <CardDescription>
-                {step === 1 && 'Please upload a clear image of your PAN card and Aadhaar card.'}
+                {step === 1 && 'Please upload your PAN card and verify your Aadhaar via OTP.'}
                 {step === 2 && 'Please look directly at the camera for a clear photo.'}
                 {step === 3 && 'Please review your details and submit.'}
               </CardDescription>
@@ -124,18 +183,52 @@ export default function KycPage() {
 
             {step === 1 && (
               <>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   <div className="space-y-2">
                     <Label htmlFor="pan-card">PAN Card</Label>
-                    <Input id="pan-card" type="file" accept="image/*" required />
+                    <Input id="pan-card" type="file" accept="image/*" onChange={(e) => setPanFile(e.target.files?.[0] ?? null)} />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="aadhaar-card">Aadhaar Card</Label>
-                    <Input id="aadhaar-card" type="file" accept="image/*" required />
+                  
+                  <div className="space-y-4 rounded-md border p-4">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheckIcon className="h-5 w-5 text-muted-foreground" />
+                      <h3 className="font-semibold">Aadhaar OTP Verification</h3>
+                    </div>
+                    
+                    {!aadhaarVerified ? (
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="aadhaar-number">Aadhaar Number</Label>
+                          <div className="flex gap-2">
+                            <Input id="aadhaar-number" type="text" placeholder="Enter 12-digit number" value={aadhaarNumber} onChange={(e) => setAadhaarNumber(e.target.value)} maxLength={12} disabled={otpSent} />
+                            <Button type="button" onClick={handleSendOtp} disabled={loading || aadhaarNumber.length !== 12 || otpSent}>
+                              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Send OTP'}
+                            </Button>
+                          </div>
+                        </div>
+
+                        {otpSent && (
+                           <div className="space-y-2">
+                            <Label htmlFor="otp">Enter OTP</Label>
+                            <div className="flex gap-2">
+                              <Input id="otp" type="text" placeholder="Enter 6-digit OTP" value={otp} onChange={(e) => setOtp(e.target.value)} maxLength={6} />
+                               <Button type="button" onClick={handleVerifyOtp} disabled={verifyingOtp || otp.length !== 6}>
+                                {verifyingOtp ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Verify OTP'}
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2 text-green-600">
+                        <ShieldCheckIcon className="h-5 w-5" />
+                        <p className="font-medium text-sm">Aadhaar verified successfully!</p>
+                      </div>
+                    )}
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button className="w-full" onClick={() => setStep(2)}>
+                  <Button className="w-full" type="button" onClick={() => setStep(2)} disabled={!isStep1Complete}>
                     Next: Capture Photo
                     <Upload className="ml-2 h-4 w-4" />
                   </Button>
@@ -161,11 +254,12 @@ export default function KycPage() {
                   </div>
                   <canvas ref={canvasRef} className="hidden" />
                 </CardContent>
-                <CardFooter>
-                  <Button className="w-full" onClick={handleCapture} disabled={!hasCameraPermission}>
-                    Capture Photo
-                    <Camera className="ml-2 h-4 w-4" />
-                  </Button>
+                <CardFooter className="flex-col sm:flex-row gap-2">
+                    <Button variant="outline" className="w-full" onClick={() => setStep(1)}>Back to Documents</Button>
+                    <Button className="w-full" onClick={handleCapture} disabled={!hasCameraPermission}>
+                      Capture Photo
+                      <Camera className="ml-2 h-4 w-4" />
+                    </Button>
                 </CardFooter>
               </>
             )}
