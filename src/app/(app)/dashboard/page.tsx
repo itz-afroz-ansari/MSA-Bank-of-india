@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { accounts, transactions } from "@/lib/data";
-import { CreditCard, Wallet, ArrowRightLeft, TrendingUp, TrendingDown } from "lucide-react";
+import { CreditCard, Wallet, ArrowRightLeft, TrendingUp, TrendingDown, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function DashboardPage() {
@@ -37,12 +37,14 @@ export default function DashboardPage() {
     }
   };
 
-  const getAccountIcon = (type: 'Savings' | 'Credit Card') => {
+  const getAccountIcon = (type: 'Savings' | 'Credit Card' | 'Supersaver') => {
     switch (type) {
       case 'Savings':
         return <Wallet className="h-6 w-6 text-muted-foreground" />;
       case 'Credit Card':
         return <CreditCard className="h-6 w-6 text-muted-foreground" />;
+      case 'Supersaver':
+        return <Star className="h-6 w-6 text-muted-foreground" />;
     }
   };
 

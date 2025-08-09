@@ -1,6 +1,6 @@
 export type Account = {
   id: string;
-  type: 'Savings' | 'Credit Card';
+  type: 'Savings' | 'Credit Card' | 'Supersaver';
   accountNumber: string;
   balance: number;
 };
@@ -17,7 +17,7 @@ export type Transaction = {
 export const accounts: Account[] = [
   {
     id: 'acc1',
-    type: 'Savings',
+    type: 'Supersaver',
     accountNumber: '**** **** **** 1234',
     balance: 5420.50,
   },
@@ -30,6 +30,7 @@ export const accounts: Account[] = [
 ];
 
 export const transactions: Transaction[] = [
+  { id: 't9', date: '2024-07-27', description: 'Annual Subscription', amount: 999.00, status: 'Successful', type: 'debit' },
   { id: 't1', date: '2024-07-26', description: 'Netflix Subscription', amount: 15.99, status: 'Successful', type: 'debit' },
   { id: 't2', date: '2024-07-25', description: 'Salary Deposit', amount: 2500.00, status: 'Successful', type: 'credit' },
   { id: 't3', date: '2024-07-24', description: 'Grocery Shopping', amount: 75.45, status: 'Successful', type: 'debit' },
