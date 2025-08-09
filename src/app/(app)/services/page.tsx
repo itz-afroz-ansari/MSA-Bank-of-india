@@ -31,6 +31,13 @@ const services = [
     emailSubject: "Request for New ATM/Debit Card",
     emailBody: "Dear MSA Bank,\n\nPlease issue a new ATM/Debit card for my account [Your Account Number].\nReason for request: [e.g., Lost, Damaged, Stolen]\n\nThank you,\n[Your Name]",
   },
+  {
+    icon: CreditCard,
+    title: "Apply for a Credit Card",
+    description: "Get a new credit card with exciting offers and rewards.",
+    emailSubject: "Application for a New Credit Card",
+    emailBody: "Dear MSA Bank,\n\nI would like to apply for a new credit card. Please let me know the further process and documents required.\n\nThank you,\n[Your Name]",
+  },
 ];
 
 export default function ServicesPage() {
