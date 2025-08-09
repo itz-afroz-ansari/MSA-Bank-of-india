@@ -29,9 +29,34 @@ import {
     Star, 
     Eye, 
     EyeOff,
+    Smartphone,
+    Tv2,
+    Repeat,
+    Calculator,
+    Landmark,
+    LineChart,
+    TrainFront,
+    QrCode,
+    Car,
+    ShieldAlert,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+const quickTasks = [
+  { href: '/recharge', label: 'Recharge', icon: Smartphone },
+  { href: '/dth-recharge', label: 'DTH Recharge', icon: Tv2 },
+  { href: '/subscriptions', label: 'Subscriptions', icon: Repeat },
+  { href: '/calculators', label: 'Calculators', icon: Calculator },
+  { href: '/gov-schemes', label: 'Gov. Schemes', icon: Landmark },
+  { href: '/stock-investment', label: 'Stock Investment', icon: LineChart },
+  { href: '/ncmc-card', label: 'NCMC Card', icon: CreditCard },
+  { href: '/metro-card', label: 'Metro Card', icon: TrainFront },
+  { href: '/metro-qr', label: 'Metro QR', icon: QrCode },
+  { href: '/fastag', label: 'FASTag', icon: Car },
+  { href: '/raise-complaint', label: 'Raise Complaint', icon: ShieldAlert },
+];
+
 
 export default function DashboardPage() {
   const [showBalance, setShowBalance] = useState(true);
@@ -136,6 +161,26 @@ export default function DashboardPage() {
           </Table>
         </CardContent>
       </Card>
+      <Card>
+          <CardHeader>
+            <CardTitle>Quick Tasks</CardTitle>
+            <CardDescription>
+              Quickly access common services and features.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {quickTasks.map((task) => (
+                <Button key={task.href} variant="outline" className="flex flex-col h-24 w-full justify-center gap-2 p-2" asChild>
+                  <Link href={task.href}>
+                    <task.icon className="h-6 w-6 text-primary" />
+                    <span className="text-xs text-center">{task.label}</span>
+                  </Link>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
     </div>
   );
 }
