@@ -64,7 +64,7 @@ const quickTasksItems = [
     { href: '/gov-schemes', label: 'Gov. Schemes', icon: Landmark },
     { href: '/stock-investment', label: 'Stock Investment', icon: LineChart },
     { href: '/ncmc-card', label: 'NCMC Card', icon: CreditCard },
-    { href: '/metro-card', label: 'Metro Card', icon: TrainFront },
+    { href: '/metro-card', label: 'Metro Card Recharge', icon: TrainFront },
     { href: '/metro-qr', label: 'Metro QR', icon: QrCode },
     { href: '/fastag', label: 'FASTag', icon: Car },
     { href: '/raise-complaint', label: 'Raise Complaint', icon: ShieldAlert },
