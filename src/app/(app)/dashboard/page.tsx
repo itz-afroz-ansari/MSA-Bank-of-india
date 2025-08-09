@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -15,10 +18,13 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { accounts, transactions } from "@/lib/data";
-import { CreditCard, Wallet, ArrowRightLeft, TrendingUp, TrendingDown, Star } from "lucide-react";
+import { CreditCard, Wallet, ArrowRightLeft, TrendingUp, TrendingDown, Star, Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
+  const [showBalance, setShowBalance] = useState(true);
+
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -50,10 +56,16 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Welcome back!</h1>
-        <p className="text-muted-foreground">Here's a summary of your accounts.</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Welcome back!</h1>
+          <p className="text-muted-foreground">Here's a summary of your accounts.</p>
+        </div>
+        <Button variant="ghost" size="icon" onClick={() => setShowBalance(!showBalance)} aria-label="Toggle balance visibility">
+          {showBalance ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+        </Button>
       </div>
+
 
       <div className="grid gap-6 md:grid-cols-2">
         {accounts.map((account) => (
@@ -63,7 +75,9 @@ export default function DashboardPage() {
               {getAccountIcon(account.type)}
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(account.balance)}</div>
+              <div className="text-2xl font-bold">
+                 {showBalance ? formatCurrency(account.balance) : '₹ ****'}
+              </div>
               <p className="text-xs text-muted-foreground">{account.accountNumber}</p>
             </CardContent>
           </Card>
