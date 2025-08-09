@@ -119,6 +119,26 @@ export default function DashboardPage() {
       </div>
       
       <Card>
+          <CardHeader>
+            <CardTitle>Quick Tasks</CardTitle>
+            <CardDescription>
+              Quickly access common services and features.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {quickTasks.map((task) => (
+                <Button key={task.href} variant="outline" className="flex flex-col h-24 w-full justify-center gap-2 p-2" asChild>
+                  <Link href={task.href}>
+                    <task.icon className="h-6 w-6 text-primary" />
+                    <span className="text-xs text-center">{task.label}</span>
+                  </Link>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      <Card>
         <CardHeader>
           <div className="flex items-center gap-3">
             <ArrowRightLeft className="h-6 w-6" />
@@ -161,26 +181,6 @@ export default function DashboardPage() {
           </Table>
         </CardContent>
       </Card>
-      <Card>
-          <CardHeader>
-            <CardTitle>Quick Tasks</CardTitle>
-            <CardDescription>
-              Quickly access common services and features.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {quickTasks.map((task) => (
-                <Button key={task.href} variant="outline" className="flex flex-col h-24 w-full justify-center gap-2 p-2" asChild>
-                  <Link href={task.href}>
-                    <task.icon className="h-6 w-6 text-primary" />
-                    <span className="text-xs text-center">{task.label}</span>
-                  </Link>
-                </Button>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
     </div>
   );
 }
