@@ -68,12 +68,6 @@ export function AppNavigation() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="p-4 mt-auto">
-        <Button variant="ghost" className="w-full justify-start gap-2 text-primary-foreground/80 hover:bg-primary-foreground/10 hover:text-primary-foreground">
-          <LogOut className="h-5 w-5" />
-          <span>Logout</span>
-        </Button>
-      </SidebarFooter>
     </div>
   );
 }
