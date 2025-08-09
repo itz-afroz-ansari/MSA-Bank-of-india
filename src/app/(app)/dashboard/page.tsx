@@ -18,9 +18,43 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { accounts, transactions } from "@/lib/data";
-import { CreditCard, Wallet, ArrowRightLeft, TrendingUp, TrendingDown, Star, Eye, EyeOff } from "lucide-react";
+import { 
+    CreditCard, 
+    Wallet, 
+    ArrowRightLeft, 
+    TrendingUp, 
+    TrendingDown, 
+    Star, 
+    Eye, 
+    EyeOff,
+    Smartphone,
+    Tv2,
+    Repeat,
+    Calculator,
+    Landmark,
+    LineChart,
+    TrainFront,
+    QrCode,
+    Car,
+    ShieldAlert,
+    Grid3x3
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+const quickTasks = [
+  { label: 'Recharge', icon: Smartphone },
+  { label: 'DTH', icon: Tv2 },
+  { label: 'Subscription', icon: Repeat },
+  { label: 'Calculator', icon: Calculator },
+  { label: 'Gov. Schemes', icon: Landmark },
+  { label: 'Stock Invest', icon: LineChart },
+  { label: 'NCMC Card', icon: CreditCard },
+  { label: 'Metro Card', icon: TrainFront },
+  { label: 'Metro QR', icon: QrCode },
+  { label: 'FASTag', icon: Car },
+  { label: 'Raise Complaint', icon: ShieldAlert },
+]
 
 export default function DashboardPage() {
   const [showBalance, setShowBalance] = useState(true);
@@ -83,6 +117,28 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
+      
+      <Card>
+          <CardHeader>
+            <div className="flex items-center gap-3">
+                <Grid3x3 className="h-6 w-6" />
+                <CardTitle>Quick Tasks</CardTitle>
+            </div>
+            <CardDescription>Access common services with a single click.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 text-center">
+                {quickTasks.map((task) => (
+                    <div key={task.label} className="flex flex-col items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                        <div className="p-3 rounded-full bg-primary/10">
+                            <task.icon className="h-6 w-6 text-primary" />
+                        </div>
+                        <span className="text-xs font-medium">{task.label}</span>
+                    </div>
+                ))}
+            </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
